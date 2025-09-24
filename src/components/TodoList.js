@@ -1,31 +1,37 @@
-import React, {useState} from "react";
-function TodoList() {
-  const [task, setTask] = useState("");
-  const [list, setList] = useState([]);
+import React, { useState } from "react";
 
-  const addTask = () => {
-    if (task.trim() === "") return;
-    setList([...list, task]);
-    setTask("");
+function TodoList() {
+
+  const [task, setTask] = useState("");
+  const [tasks, setTasks] = useState([]); 
+
+  const handleAddTask = () => {
+    if (task.trim()) {
+      setTasks(prevTasks => [...prevTasks, task]);
+      setTask("");
+    }
   };
 
-  const removeTask = (index) => {
-    setList(list.filter((_, i) => i !== index));
+  const handleRemoveTask = (indexToRemove) => {
+    setTasks(prevTasks => prevTasks.filter((_, index) => index !== indexToRemove));
   };
 
   return (
     <div>
       {}
       <input
+        type="text"
         value={task}
-        onChange={(e) => setTask(e.target.value)}
-        placeholder="Nhập công việc"
+        onChange={e => setTask(e.target.value)}
+        placeholder="Nhập"
       />
-      <button onClick={addTask}>Thêm</button>
+      <button onClick={handleAddTask}>Thêm</button>
+      
       <ul>
-        {list.map((t, i) => (
+        {tasks.map((t, i) => (
           <li key={i}>
-            {t} <button onClick={() => removeTask(i)}>Xóa</button>
+            {t}
+            <button onClick={() => handleRemoveTask(i)}>Xóa</button>
           </li>
         ))}
       </ul>
